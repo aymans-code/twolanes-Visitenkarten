@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>TwoLanes — Maximilian Lemke — Vorderseite</title>
+  <style>
+    @page {
+      size: 91mm 60mm;
+      margin: 0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { background: #ccc; }
+
+    body {
+      width: 91mm;
+      height: 60mm;
+      background: #ffffff;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slash {
+      position: absolute;
+      bottom: 5mm;
+      right: 6mm;
+      font-size: 9mm;
+      font-weight: 800;
+      color: rgba(0,0,0,0.04);
+      letter-spacing: -0.5mm;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    @media screen {
+      html { padding: 30px; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+      body { box-shadow: 0 4px 24px rgba(0,0,0,0.25); }
+
+      .info-bar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: #1a1a1a;
+        color: #fff;
+        font-size: 11px;
+        font-family: system-ui, sans-serif;
+        letter-spacing: 0.5px;
+        padding: 8px 16px;
+        display: flex;
+        gap: 24px;
+        z-index: 999;
+      }
+      .info-bar span { opacity: 0.5; }
+      .info-bar b { opacity: 1; }
+
+      .cut-guide {
+        position: absolute;
+        top: 3mm; left: 3mm; right: 3mm; bottom: 3mm;
+        outline: 0.3px dashed rgba(0, 100, 255, 0.35);
+        pointer-events: none;
+        z-index: 50;
+      }
+    }
+
+    @media print {
+      html { background: white; padding: 0; display: block; }
+      .info-bar, .cut-guide { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="info-bar">
+    <b>Maximilian Lemke — Vorderseite</b>
+    <span>91×60mm inkl. 3mm Beschnitt</span>
+    <span>Endformat: 85×54mm</span>
+    <span>Drucken → Als PDF speichern → Keine Ränder, 100% Skalierung</span>
+  </div>
+
+  <div class="cut-guide"></div>
+
+  <div class="content">
+    <svg width="60mm" height="18mm" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="8" y1="40" x2="18" y2="8" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="18" y1="40" x2="28" y2="8" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="36" y="30" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="600" fill="#000000" letter-spacing="-0.3">TwoLanes</text>
+      <text x="36" y="43" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" font-weight="400" fill="rgba(0,0,0,0.42)" letter-spacing="2.5">CREATOR MANAGEMENT</text>
+    </svg>
+  </div>
+
+  <div class="slash">//</div>
+
+</body>
+</html>

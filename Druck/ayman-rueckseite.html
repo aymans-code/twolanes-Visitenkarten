@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>TwoLanes — Ayman Osman — Rückseite</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @page {
+      size: 91mm 60mm;
+      margin: 0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { background: #ccc; }
+
+    body {
+      width: 91mm;
+      height: 60mm;
+      background: #ffffff;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Safe Zone: 5mm vom Rand (3mm Bleed + 2mm Sicherheit) */
+    .content {
+      position: absolute;
+      top: 5mm; left: 5mm; right: 5mm; bottom: 5mm;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* Mini-Logo oben links */
+    .mini-logo {
+      grid-column: 1;
+      grid-row: 1;
+      margin-bottom: 2.5mm;
+    }
+
+    /* Name + Rolle */
+    .name-block {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .name {
+      font-size: 5mm;
+      font-weight: 700;
+      letter-spacing: -0.1mm;
+      color: #000;
+      line-height: 1.15;
+    }
+
+    .role {
+      font-size: 1.8mm;
+      font-weight: 500;
+      letter-spacing: 0.7mm;
+      color: rgba(0,0,0,0.35);
+      text-transform: uppercase;
+      margin-top: 1mm;
+    }
+
+    .divider {
+      width: 5mm;
+      height: 0.4mm;
+      background: #000;
+      margin: 2.5mm 0 2mm;
+    }
+
+    /* Kontaktdaten */
+    .contact-block {
+      grid-column: 1;
+      grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      font-size: 2.2mm;
+      color: #111;
+    }
+
+    .contact-label {
+      font-size: 1.6mm;
+      font-weight: 700;
+      letter-spacing: 0.5mm;
+      color: rgba(0,0,0,0.3);
+      text-transform: uppercase;
+      width: 8mm;
+    }
+
+    /* QR Code — unten rechts */
+    .qr-wrap {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-left: 3mm;
+    }
+
+    .qr-wrap canvas,
+    .qr-wrap img {
+      width: 17mm !important;
+      height: 17mm !important;
+      display: block;
+    }
+
+    /* Dekoratives // */
+    .slash {
+      position: absolute;
+      bottom: 4mm;
+      right: 5mm;
+      font-size: 7mm;
+      font-weight: 800;
+      color: rgba(0,0,0,0.04);
+      letter-spacing: -0.5mm;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    @media screen {
+      html { padding: 30px; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+      body { box-shadow: 0 4px 24px rgba(0,0,0,0.25); }
+
+      .info-bar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: #1a1a1a;
+        color: #fff;
+        font-size: 11px;
+        font-family: system-ui, sans-serif;
+        letter-spacing: 0.5px;
+        padding: 8px 16px;
+        display: flex;
+        gap: 24px;
+        z-index: 999;
+      }
+      .info-bar span { opacity: 0.5; }
+      .info-bar b { opacity: 1; }
+
+      .cut-guide {
+        position: absolute;
+        top: 3mm; left: 3mm; right: 3mm; bottom: 3mm;
+        outline: 0.3px dashed rgba(0, 100, 255, 0.35);
+        pointer-events: none;
+        z-index: 50;
+      }
+    }
+
+    @media print {
+      html { background: white; padding: 0; display: block; }
+      .info-bar, .cut-guide { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="info-bar">
+    <b>Ayman Osman — Rückseite</b>
+    <span>91×60mm inkl. 3mm Beschnitt</span>
+    <span>Endformat: 85×54mm</span>
+    <span>Drucken → Als PDF speichern → Keine Ränder, 100% Skalierung</span>
+  </div>
+
+  <div class="cut-guide"></div>
+
+  <div class="content">
+    <!-- Mini-Logo -->
+    <svg class="mini-logo" width="22mm" height="6.5mm" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="8" y1="40" x2="18" y2="8" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="18" y1="40" x2="28" y2="8" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="36" y="30" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="600" fill="#000" letter-spacing="-0.3">TwoLanes</text>
+      <text x="36" y="43" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" font-weight="400" fill="rgba(0,0,0,0.4)" letter-spacing="2.5">CREATOR MANAGEMENT</text>
+    </svg>
+
+    <!-- Name -->
+    <div class="name-block">
+      <div class="name">Ayman Osman</div>
+      <div class="role">Co-Founder &amp; Managing Partner</div>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Kontakt -->
+    <div class="contact-block">
+      <div class="contact-line"><span class="contact-label">Tel</span><span>0176 46637822</span></div>
+      <div class="contact-line"><span class="contact-label">Mail</span><span>info@twolanes.de</span></div>
+      <div class="contact-line"><span class="contact-label">Web</span><span>www.twolanes.de</span></div>
+      <div class="contact-line"><span class="contact-label">Insta</span><span>twolanes.de</span></div>
+    </div>
+
+    <!-- QR Code -->
+    <div class="qr-wrap"><div id="qr"></div></div>
+  </div>
+
+  <div class="slash">//</div>
+
+  <script>
+    new QRCode(document.getElementById('qr'), {
+      text: 'https://www.twolanes.de',
+      width: 64, height: 64,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>
